@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Register / Login{% endblock %}
+
+{% block content %}
+<div class="row">
+  <div class="card">
+    <h2>Create an Account</h2>
+    <form method="POST">
+      {{ reg_form.hidden_tag() }}
+      <label for="reg-name">Name</label>
+      {{ reg_form.name(id="reg-name") }}
+
+      <label for="reg-email">Email</label>
+      {{ reg_form.email(id="reg-email") }}
+
+      <label for="reg-password">Password</label>
+      {{ reg_form.password(id="reg-password") }}
+
+      <label for="reg-confirm">Confirm Password</label>
+      {{ reg_form.confirm(id="reg-confirm") }}
+
+      {{ reg_form.submit_reg() }}
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>Login</h2>
+    <form method="POST">
+      {{ login_form.hidden_tag() }}
+      <label for="log-email">Email</label>
+      {{ login_form.email(id="log-email") }}
+
+      <label for="log-password">Password</label>
+      {{ login_form.password(id="log-password") }}
+
+      {{ login_form.submit_log() }}
+    </form>
+  </div>
+</div>
+{% endblock %}

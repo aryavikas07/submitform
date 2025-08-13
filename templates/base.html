@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% block title %}My Feedback Site{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+        body { font-family: Arial, Helvetica, sans-serif; padding: 20px; background: #f4f4f4; }
+        header, footer { background: #333; padding: 10px; color: white; border-radius: 6px; }
+        nav a { margin: 0 10px; color: white; text-decoration: none; }
+        main { background: white; padding: 20px; margin-top: 20px; border-radius: 6px; }
+        .row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .card { border: 1px solid #ddd; border-radius: 6px; padding: 16px; }
+        .flash { padding: 10px; margin-bottom: 10px; border-radius: 4px; }
+        .flash.success { background: #e6ffed; border: 1px solid #b6f2c2; }
+        .flash.info { background: #e7f1ff; border: 1px solid #b6d1ff; }
+        .flash.warning { background: #fff7e6; border: 1px solid #ffe2a6; }
+        .flash.danger { background: #ffe6e6; border: 1px solid #ffb3b3; }
+        form label { display:block; margin: 8px 0 4px; }
+        input[type="text"], input[type="email"], input[type="password"] {
+            width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;
+        }
+        button, input[type="submit"] { margin-top: 12px; padding: 10px 14px; border: none; border-radius: 4px; background: #333; color: #fff; cursor: pointer; }
+        button:hover, input[type="submit"]:hover { opacity: 0.9; }
+    </style>
+</head>
+<body>
+<header>
+    <h1>Feedback Page</h1>
+    <nav>
+        <a href="{{ url_for('register_login') }}">Register / Login</a>
+        {% if session.get('user_email') %}
+            <a href="{{ url_for('success') }}">Success</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        {% endif %}
+    </nav>
+</header>
+
+<main>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+</main>
+
+<footer>
+    <p>&copy; 2025 CODINGWISE</p>
+</footer>
+</body>
+</html>
